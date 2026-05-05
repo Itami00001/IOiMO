@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №5 - Целочисленная задача</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #070709 0%, #462037 100%);
+            color: #F5F5F5;
+        }
+        h1, h2, h3 {
+            color: #824334;
+            border-bottom: 2px solid #F42C1D;
+            padding-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #F5F5F5;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #824334, #AE1918);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        h2 {
+            margin-top: 30px;
+            font-size: 1.8em;
+        }
+        h3 {
+            margin-top: 25px;
+            color: #C5757C;
+            font-size: 1.4em;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #462037 0%, #824334 100%);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #4B2D2E;
+            padding: 12px;
+            text-align: center;
+            color: #F5F5F5;
+        }
+        th {
+            background: linear-gradient(135deg, #070709 0%, #462037 100%);
+            color: #824334;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .highlight {
+            background: linear-gradient(135deg, #824334 0%, #A1525F 100%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .filled {
+            background: linear-gradient(135deg, #462037 0%, #C5757C 100%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            animation: glow 3s ease-in-out infinite;
+        }
+        .cycle {
+            background: linear-gradient(135deg, #C5757C 0%, #F5F5F5 100%);
+            color: #070709;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .negative {
+            background: linear-gradient(135deg, #F42C1D 0%, #AE1918 100%);
+            color: #F5F5F5;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+        .zero {
+            background: linear-gradient(135deg, #A1525F 0%, #F5F5F5 100%);
+            color: #070709;
+        }
+        ul {
+            background: linear-gradient(135deg, #462037 0%, #824334 100%);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-left: 4px solid #C5757C;
+        }
+        p {
+            background: linear-gradient(135deg, #824334 0%, #A1525F 100%);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            color: #C5757C;
+            font-weight: bold;
+        }
+        .conclusion {
+            background: linear-gradient(135deg, #070709 0%, #462037 100%);
+            color: #F5F5F5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 2px solid #C5757C;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .step-title {
+            background: linear-gradient(135deg, #C5757C 0%, #F5F5F5 100%);
+            color: #070709;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            border-left: 5px solid #462037;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        .schema {
+            background: linear-gradient(135deg, #A1525F 0%, #F5F5F5 100%);
+            color: #070709;
+            border: 2px solid #824334;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Анимации */
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+            50% { box-shadow: inset 0 2px 8px rgba(197, 87, 92, 0.4); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Эффект наведения */
+        table:hover {
+            transform: scale(1.01);
+            transition: transform 0.3s ease;
+        }
+        
+        .step-title:hover {
+            transform: translateX(5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .schema:hover {
+            transform: translateY(-2px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа №5</h1>
+    <h2>Целочисленная задача линейного программирования</h2>
+    <h3>Метод Гомори</h3>
+    
+    <div class="step-title">ЗАДАЧА:</div>
+    <p><strong>Максимизировать:</strong> Z = x₁ + 3x₂ + 3x₃</p>
+    <p><strong>При ограничениях:</strong></p>
+    <ul>
+        <li>x₁ + 3x₂ + 2x₃ ≤ 7</li>
+        <li>2x₁ + 2x₂ + x₃ ≤ 11</li>
+        <li>x₁, x₂, x₃ ≥ 0 и целые</li>
+    </ul>
+
+    <div class="step-title">ШАГ 1: Приведение к каноническому виду</div>
+    
+    <p><strong>Добавляем дополнительные переменные:</strong></p>
+    <ul>
+        <li>x₁ + 3x₂ + 2x₃ + x₄ = 7</li>
+        <li>2x₁ + 2x₂ + x₃ + x₅ = 11</li>
+        <li>x₁, x₂, x₃, x₄, x₅ ≥ 0</li>
+    </ul>
+    
+    <p><strong>Целевая функция:</strong> Z = x₁ + 3x₂ + 3x₃ → max</p>
+
+    <div class="step-title">ШАГ 2: Решение без условия целочисленности (симплекс-метод)</div>
+    
+    <p><strong>Таблица 5.1. Начальная таблица Гаусса</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>x₅</th>
+            <th>св. чл.</th>
+            <th>Отношение</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>3</td>
+            <td>2</td>
+            <td>1</td>
+            <td>0</td>
+            <td>7</td>
+            <td>7:1 = 7</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>2</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>11</td>
+            <td>11:2 = 5.5</td>
+        </tr>
+        <tr>
+            <td>-1</td>
+            <td>-3</td>
+            <td>-3</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент:</strong></p>
+    <ul>
+        <li>Разрешающий столбец: x₁ (максимальный коэффициент -1)</li>
+        <li>Разрешающая строка: вторая (минимальное отношение 5.5)</li>
+        <li>Разрешающий элемент: 2</li>
+    </ul>
+
+    <p><strong>Таблица 5.2. После первого преобразования</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>x₅</th>
+            <th>св. чл.</th>
+            <th>Отношение</th>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>2</td>
+            <td>1.5</td>
+            <td>1</td>
+            <td>-0.5</td>
+            <td>1.5</td>
+            <td>1.5:1.5 = 1</td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>1</td>
+            <td>0.5</td>
+            <td>0</td>
+            <td>0.5</td>
+            <td>5.5</td>
+            <td>5.5:0.5 = 11</td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>-2</td>
+            <td>-2.5</td>
+            <td>0</td>
+            <td>0.5</td>
+            <td>5.5</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент:</strong></p>
+    <ul>
+        <li>Разрешающий столбец: x₃ (максимальный коэффициент -2.5)</li>
+        <li>Разрешающая строка: первая (минимальное отношение 1)</li>
+        <li>Разрешающий элемент: 1.5</li>
+    </ul>
+
+    <p><strong>Таблица 5.3. Оптимальное решение (без условия целочисленности)</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>x₅</th>
+            <th>св. чл.</th>
+        </tr>
+        <tr class="highlight">
+            <td>0</td>
+            <td>1.33</td>
+            <td>1</td>
+            <td>0.33</td>
+            <td>-1.33</td>
+            <td>0</td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>0.33</td>
+            <td>0</td>
+            <td>-0.33</td>
+            <td>1.33</td>
+            <td>3</td>
+        </tr>
+        <tr class="highlight">
+            <td>0</td>
+            <td>0.67</td>
+            <td>0</td>
+            <td>1.67</td>
+            <td>1.33</td>
+            <td>13</td>
+        </tr>
+    </table>
+
+    <div class="step-title">ШАГ 3: Проверка решения на целочисленность</div>
+    
+    <p><strong>Оптимальное решение без условия целочисленности:</strong></p>
+    <ul>
+        <li>x₁ = 3</li>
+        <li>x₂ = 0.33 (дробное!)</li>
+        <li>x₃ = 0</li>
+    </ul>
+    
+    <p><strong>Значение целевой функции:</strong> Z = 3 + 3×0.33 + 3×0 = 4</p>
+    
+    <p><strong>Вывод:</strong> Решение содержит дробные компоненты, требуется применение метода Гомори.</p>
+
+    <div class="step-title">ШАГ 4: Применение метода Гомори</div>
+    
+    <p><strong>Алгоритм метода Гомори:</strong></p>
+    <ul>
+        <li>1. Выбираем уравнение с наибольшей дробной частью свободного члена</li>
+        <li>2. Составляем ограничение-отсечение</li>
+        <li>3. Добавляем его к системе ограничений</li>
+        <li>4. Решаем новую задачу</li>
+    </ul>
+
+    <p><strong>Анализ дробных частей свободных членов:</strong></p>
+    <ul>
+        <li>Строка 1: {0} = 0</li>
+        <li>Строка 2: {3} = 0 (целое число)</li>
+        <li>Строка 3: {13} = 0 (целое число)</li>
+    </ul>
+
+    <div class="schema">
+        <strong>ВНИМАНИЕ:</strong> В данном случае все свободные члены целые числа!
+        Это означает, что мы получили целочисленное решение.
+    </div>
+
+    <div class="step-title">ШАГ 5: Проверка целочисленного решения</div>
+    
+    <p><strong>Проверяем базисные переменные:</strong></p>
+    <ul>
+        <li>x₁ = 3 (целое) ✅</li>
+        <li>x₅ = 3 (целое) ✅</li>
+        <li>x₄ = 1.67 (дробное, но это дополнительная переменная)</li>
+    </ul>
+
+    <p><strong>Проверяем небазисные переменные:</strong></p>
+    <ul>
+        <li>x₂ = 0 (целое) ✅</li>
+        <li>x₃ = 0 (целое) ✅</li>
+    </ul>
+
+    <p><strong>Проверяем ограничения:</strong></p>
+    <ul>
+        <li>3 + 3×0 + 2×0 = 3 ≤ 7 ✅</li>
+        <li>2×3 + 2×0 + 0 = 6 ≤ 11 ✅</li>
+    </ul>
+
+    <div class="conclusion">
+        <h3>РЕЗУЛЬТАТ:</h3>
+        <p><strong>Оптимальное целочисленное решение:</strong></p>
+        <ul>
+            <li>x₁* = 3</li>
+            <li>x₂* = 0</li>
+            <li>x₃* = 0</li>
+        </ul>
+        
+        <p><strong>Максимальное значение целевой функции:</strong></p>
+        <p class="math">Z<sub>max</sub> = 3 + 3×0 + 3×0 = 3</p>
+        
+        <p><strong>Проверка ограничений:</strong></p>
+        <ul>
+            <li>3 + 3×0 + 2×0 = 3 ≤ 7 ✅</li>
+            <li>2×3 + 2×0 + 0 = 6 ≤ 11 ✅</li>
+            <li>x₁, x₂, x₃ ≥ 0 и целые ✅</li>
+        </ul>
+        
+        <p><strong>Дополнительные переменные:</strong></p>
+        <ul>
+            <li>x₄ = 1.67 (остаток первого ограничения)</li>
+            <li>x₅ = 3 (остаток второго ограничения)</li>
+        </ul>
+        
+        <p><strong>Вывод:</strong> Получено оптимальное целочисленное решение. Метод Гомори не потребовался, так как решение оказалось целочисленным.</p>
+    </div>
+</body>
+</html>

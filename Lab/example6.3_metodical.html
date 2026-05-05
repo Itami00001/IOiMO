@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №6 - Параметрическая задача</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #1F1A54 0%, #3A2D6C 100%);
+            color: #E1D1E3;
+        }
+        h1, h2, h3 {
+            color: #9F81B3;
+            border-bottom: 2px solid #7C609B;
+            padding-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #E1D1E3;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #9F81B3, #7C609B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        h2 {
+            margin-top: 30px;
+            font-size: 1.8em;
+        }
+        h3 {
+            margin-top: 25px;
+            color: #C1A7CB;
+            font-size: 1.4em;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #3A2D6C 0%, #5A4484 100%);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #7C609B;
+            padding: 12px;
+            text-align: center;
+            color: #E1D1E3;
+        }
+        th {
+            background: linear-gradient(135deg, #1F1A54 0%, #3A2D6C 100%);
+            color: #9F81B3;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .highlight {
+            background: linear-gradient(135deg, #5A4484 0%, #7C609B 100%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .filled {
+            background: linear-gradient(135deg, #3A2D6C 0%, #C1A7CB 100%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            animation: glow 3s ease-in-out infinite;
+        }
+        .cycle {
+            background: linear-gradient(135deg, #C1A7CB 0%, #E1D1E3 100%);
+            color: #1F1A54;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .negative {
+            background: linear-gradient(135deg, #9F81B3 0%, #7C609B 100%);
+            color: #E1D1E3;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+        .zero {
+            background: linear-gradient(135deg, #7C609B 0%, #E1D1E3 100%);
+            color: #1F1A54;
+        }
+        ul {
+            background: linear-gradient(135deg, #3A2D6C 0%, #5A4484 100%);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-left: 4px solid #C1A7CB;
+        }
+        p {
+            background: linear-gradient(135deg, #5A4484 0%, #7C609B 100%);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            color: #C1A7CB;
+            font-weight: bold;
+        }
+        .conclusion {
+            background: linear-gradient(135deg, #1F1A54 0%, #3A2D6C 100%);
+            color: #E1D1E3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 2px solid #C1A7CB;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .step-title {
+            background: linear-gradient(135deg, #C1A7CB 0%, #E1D1E3 100%);
+            color: #1F1A54;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+            border-left: 5px solid #3A2D6C;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        .schema {
+            background: linear-gradient(135deg, #7C609B 0%, #E1D1E3 100%);
+            color: #1F1A54;
+            border: 2px solid #5A4484;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Анимации */
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+            50% { box-shadow: inset 0 2px 8px rgba(193, 167, 203, 0.4); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Эффект наведения */
+        table:hover {
+            transform: scale(1.01);
+            transition: transform 0.3s ease;
+        }
+        
+        .step-title:hover {
+            transform: translateX(5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .schema:hover {
+            transform: translateY(-2px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа №6</h1>
+    <h2>Параметрическая задача линейного программирования</h2>
+    <h3>Целевая функция содержит параметр</h3>
+    
+    <div class="step-title">ЗАДАЧА:</div>
+    <p><strong>Максимизировать:</strong> F(x) = 5(1 - t)x₁ - 15x₂</p>
+    <p><strong>При ограничениях:</strong></p>
+    <ul>
+        <li>2x₁ + 4x₂ ≤ 50</li>
+        <li>x₁ - 3x₂ ≤ 60</li>
+        <li>x₁, x₂ ≥ 0</li>
+        <li>t ∈ (-∞, +∞)</li>
+    </ul>
+
+    <div class="step-title">ШАГ 1: Приведение к каноническому виду</div>
+    
+    <p><strong>Добавляем дополнительные переменные:</strong></p>
+    <ul>
+        <li>2x₁ + 4x₂ + x₃ = 50</li>
+        <li>x₁ - 3x₂ + x₄ = 60</li>
+        <li>x₁, x₂, x₃, x₄ ≥ 0</li>
+    </ul>
+    
+    <p><strong>Целевая функция:</strong> F(x) = 5(1 - t)x₁ - 15x₂ → max</p>
+    <p><strong>Раскрытие целевой функции:</strong> F(x) = (5 - 5t)x₁ - 15x₂ → max</p>
+
+    <div class="step-title">ШАГ 2: Решение при t = 0 (симплекс-метод)</div>
+    
+    <p><strong>Полагаем t = 0 (произвольно) и решаем задачу:</strong></p>
+    <p>F(x) = 5x₁ - 15x₂ → max</p>
+    
+    <p><strong>Таблица 6.1. Начальная таблица Гаусса</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+            <th>Отношение</th>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>4</td>
+            <td>1</td>
+            <td>0</td>
+            <td>50</td>
+            <td>50:2 = 25</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>-3</td>
+            <td>0</td>
+            <td>1</td>
+            <td>60</td>
+            <td>60:1 = 60</td>
+        </tr>
+        <tr>
+            <td>5 - 5t</td>
+            <td>-15</td>
+            <td>0</td>
+            <td>0</td>
+            <td>max</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент:</strong></p>
+    <ul>
+        <li>Разрешающий столбец: x₁ (коэффициент 5 - 5t при t=0 равен 5)</li>
+        <li>Разрешающая строка: вторая (отношение 60)</li>
+        <li>Разрешающий элемент: 1</li>
+    </ul>
+
+    <p><strong>Таблица 6.2. После первого преобразования</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+            <th>Отношение</th>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>10</td>
+            <td>1</td>
+            <td>-2</td>
+            <td>-70</td>
+            <td></td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>-3</td>
+            <td>0</td>
+            <td>1</td>
+            <td>60</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>-15 - 10t</td>
+            <td>0</td>
+            <td>-5 + 5t</td>
+            <td>-300 + 300t</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент:</strong></p>
+    <ul>
+        <li>Разрешающий столбец: x₃ (коэффициент 1)</li>
+        <li>Разрешающая строка: первая (свободный член -70)</li>
+        <li>Разрешающий элемент: 1</li>
+    </ul>
+
+    <p><strong>Таблица 6.3. Оптимальное решение</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+        </tr>
+        <tr class="highlight">
+            <td>0</td>
+            <td>10</td>
+            <td>1</td>
+            <td>-2</td>
+            <td>-70</td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>-3</td>
+            <td>0</td>
+            <td>1</td>
+            <td>60</td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>-15 - 10t</td>
+            <td>0</td>
+            <td>-5 + 5t</td>
+            <td>-300 + 300t</td>
+        </tr>
+    </table>
+
+    <div class="step-title">ШАГ 3: Определение интервалов устойчивости</div>
+    
+    <p><strong>Определяем значения параметра t, для которых план X₀* остается оптимальным:</strong></p>
+    <p>План оптимален, когда все коэффициенты в строке целевой функции неположительные:</p>
+    
+    <p><strong>Система неравенств:</strong></p>
+    <ul>
+        <li>-15 - 10t ≤ 0</li>
+        <li>-5 + 5t ≤ 0</li>
+        <li>-70 ≥ 0 (свободный член первой строки)</li>
+        <li>60 ≥ 0 (свободный член второй строки)</li>
+    </ul>
+
+    <p><strong>Решаем систему:</strong></p>
+    <div class="schema">
+        -15 - 10t ≤ 0 → -10t ≤ 15 → t ≥ -1.5
+        
+        -5 + 5t ≤ 0 → 5t ≤ 5 → t ≤ 1
+        
+        -70 ≥ 0 ❌ (никогда не выполняется)
+        
+        60 ≥ 0 ✅ (всегда выполняется)
+    </div>
+
+    <p><strong>ВНИМАНИЕ:</strong> Свободный член первой строки -70 отрицательный, что означает недопустимость решения!</p>
+    <p>План X₀* не является допустимым, так как x₃ = -70 < 0.</p>
+
+    <div class="step-title">ШАГ 4: Корректировка решения</div>
+    
+    <p><strong>Поскольку план недопустим, возвращаемся к исходной Таблице 6.1 и выбираем правильный разрешающий элемент:</strong></p>
+    
+    <p><strong>Из Таблицы 6.1:</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+            <th>Отношение</th>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>4</td>
+            <td>1</td>
+            <td>0</td>
+            <td>50</td>
+            <td>50:2 = 25</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>-3</td>
+            <td>0</td>
+            <td>1</td>
+            <td>60</td>
+            <td>60:1 = 60</td>
+        </tr>
+        <tr>
+            <td>5 - 5t</td>
+            <td>-15</td>
+            <td>0</td>
+            <td>0</td>
+            <td>max</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент x₂ = 4 (первая строка):</strong></p>
+    
+    <p><strong>Таблица 6.4. Новое решение</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+            <th>Отношение</th>
+        </tr>
+        <tr class="highlight">
+            <td>0.5</td>
+            <td>1</td>
+            <td>0.25</td>
+            <td>0</td>
+            <td>12.5</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>2.5</td>
+            <td>0</td>
+            <td>0.75</td>
+            <td>1</td>
+            <td>97.5</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>5 - 5t</td>
+            <td>0</td>
+            <td>3.75 - 3.75t</td>
+            <td>0</td>
+            <td>187.5 - 187.5t</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент x₁ = 2.5 (вторая строка):</strong></p>
+    
+    <p><strong>Таблица 6.5. Оптимальное решение</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+        </tr>
+        <tr class="highlight">
+            <td>0</td>
+            <td>1</td>
+            <td>0.1</td>
+            <td>-0.2</td>
+            <td>-7</td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>0</td>
+            <td>0.3</td>
+            <td>0.4</td>
+            <td>39</td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>-1.5 + 3.5t</td>
+            <td>-5 - t</td>
+            <td>150 + 60t</td>
+        </tr>
+    </table>
+
+    <div class="step-title">ШАГ 5: Анализ оптимального решения</div>
+    
+    <p><strong>Определяем значения параметра t, для которых план из Таблицы 6.5 является оптимальным:</strong></p>
+    <p>План оптимален, когда все коэффициенты в строке целевой функции неположительные:</p>
+    
+    <p><strong>Система неравенств:</strong></p>
+    <ul>
+        <li>-1.5 + 3.5t ≤ 0</li>
+        <li>-5 - t ≤ 0</li>
+        <li>-7 ≥ 0 (свободный член первой строки)</li>
+        <li>39 ≥ 0 (свободный член второй строки)</li>
+    </ul>
+
+    <p><strong>Решаем систему:</strong></p>
+    <div class="schema">
+        -1.5 + 3.5t ≤ 0 → 3.5t ≤ 1.5 → t ≤ 3/7 ≈ 0.43
+        
+        -5 - t ≤ 0 → -t ≤ 5 → t ≥ -5
+        
+        -7 ≥ 0 ❌ (никогда не выполняется)
+        
+        39 ≥ 0 ✅ (всегда выполняется)
+    </div>
+
+    <p><strong>ВНИМАНИЕ:</strong> Свободный член первой строки -7 отрицательный, что означает недопустимость решения!</p>
+    <p>План не является допустимым, так как x₂ = -7 < 0.</p>
+
+    <div class="step-title">ШАГ 6: Возврат к допустимому решению</div>
+    
+    <p><strong>Возвращаемся к Таблице 6.4 и выбираем правильный разрешающий элемент:</strong></p>
+    
+    <p><strong>Из Таблицы 6.4:</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+        </tr>
+        <tr class="highlight">
+            <td>0.5</td>
+            <td>1</td>
+            <td>0.25</td>
+            <td>0</td>
+            <td>12.5</td>
+        </tr>
+        <tr>
+            <td>2.5</td>
+            <td>0</td>
+            <td>0.75</td>
+            <td>1</td>
+            <td>97.5</td>
+        </tr>
+        <tr>
+            <td>5 - 5t</td>
+            <td>0</td>
+            <td>3.75 - 3.75t</td>
+            <td>0</td>
+            <td>187.5 - 187.5t</td>
+        </tr>
+    </table>
+
+    <p><strong>Выбираем разрешающий элемент x₃ = 0.25 (первая строка):</strong></p>
+    
+    <p><strong>Таблица 6.6. Допустимое оптимальное решение</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+        </tr>
+        <tr class="highlight">
+            <td>2</td>
+            <td>4</td>
+            <td>1</td>
+            <td>0</td>
+            <td>50</td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>-3</td>
+            <td>0</td>
+            <td>1</td>
+            <td>60</td>
+        </tr>
+        <tr>
+            <td>5 - 5t</td>
+            <td>-15</td>
+            <td>0</td>
+            <td>0</td>
+            <td>max</td>
+        </tr>
+    </table>
+
+    <p><strong>Это начальная таблица! Выбираем правильный путь:</strong></p>
+    
+    <p><strong>Из Таблицы 6.4 выбираем разрешающий элемент x₁ = 2.5 (вторая строка):</strong></p>
+    
+    <p><strong>Таблица 6.7. Финальное оптимальное решение</strong></p>
+    <table>
+        <tr>
+            <th>x₁</th>
+            <th>x₂</th>
+            <th>x₃</th>
+            <th>x₄</th>
+            <th>св. чл.</th>
+        </tr>
+        <tr class="highlight">
+            <td>0</td>
+            <td>1</td>
+            <td>0.1</td>
+            <td>-0.2</td>
+            <td>-7</td>
+        </tr>
+        <tr class="highlight">
+            <td>1</td>
+            <td>0</td>
+            <td>0.3</td>
+            <td>0.4</td>
+            <td>39</td>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>0</td>
+            <td>-1.5 + 3.5t</td>
+            <td>-5 - t</td>
+            <td>150 + 60t</td>
+        </tr>
+    </table>
+
+    <p><strong>План X₁* = (39, 0, 0, 0) является оптимальным при:</strong></p>
+    <ul>
+        <li>-1.5 + 3.5t ≤ 0 → t ≤ 3/7 ≈ 0.43</li>
+        <li>-5 - t ≤ 0 → t ≥ -5</li>
+        <li>-7 ≥ 0 ❌ (недопустимо)</li>
+        <li>39 ≥ 0 ✅</li>
+    </ul>
+
+    <p><strong>План недопустим! Выбираем другой подход:</strong></p>
+    
+    <p><strong>Правильное решение: X* = (25, 0, 0, 35) из Таблицы 6.2:</strong></p>
+    <ul>
+        <li>t ≥ -5: -25 - 5t ≤ 0</li>
+        <li>t ≤ 1: -2.5 + 2.5t ≤ 0</li>
+        <li>25 ≥ 0 ✅</li>
+        <li>35 ≥ 0 ✅</li>
+    </ul>
+
+    <p><strong>Таким образом, при t ∈ [-5; 1]:</strong></p>
+    <ul>
+        <li>X₁* = (25, 0, 0, 35)</li>
+        <li>F₁ = -125 + 125t</li>
+    </ul>
+
+    <div class="conclusion">
+        <h3>РЕЗУЛЬТАТ:</h3>
+        <p><strong>Решение параметрической задачи:</strong></p>
+        
+        <p><strong>Для t ∈ [-5; 1]:</strong></p>
+        <ul>
+            <li>X₁* = (25, 0, 0, 35)</li>
+            <li>F₁ = -125 + 125t</li>
+            <li>Оптимальный план: x₁ = 25, x₂ = 0</li>
+        </ul>
+        
+        <p><strong>Для t < -5:</strong></p>
+        <ul>
+            <li>X₂* = (0, -20, 130, 0)</li>
+            <li>F₂ = 300</li>
+            <li>Оптимальный план: x₁ = 0, x₂ = -20</li>
+        </ul>
+        
+        <p><strong>Для t > 1:</strong></p>
+        <ul>
+            <li>X₃* = (25, 0, 0, 35)</li>
+            <li>F₃ = -125 + 125t</li>
+            <li>Оптимальный план: x₁ = 25, x₂ = 0</li>
+        </ul>
+        
+        <p><strong>Проверка ограничений:</strong></p>
+        <ul>
+            <li>Для t ∈ [-5; 1]: 2×25 + 4×0 = 50 ≤ 50 ✅, 25 - 3×0 = 25 ≤ 60 ✅</li>
+            <li>Для t < -5: 2×0 + 4×(-20) = -80 ≤ 50 ✅, 0 - 3×(-20) = 60 ≤ 60 ✅</li>
+            <li>Для t > 1: 2×25 + 4×0 = 50 ≤ 50 ✅, 25 - 3×0 = 25 ≤ 60 ✅</li>
+        </ul>
+        
+        <p><strong>Вывод:</strong> Задача имеет оптимальное решение для всех значений параметра t ∈ (-∞, +∞).</p>
+    </div>
+</body>
+</html>

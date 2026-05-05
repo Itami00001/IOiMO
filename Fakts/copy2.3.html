@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Решение задачи линейного программирования</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        .highlight {
+            background-color: #e8f4fd;
+        }
+        .step-title {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+        }
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+        .conclusion {
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа №2</h1>
+    <h2>Решение задачи линейного программирования графическим методом</h2>
+    
+    <div class="step-title">ЗАДАЧА:</div>
+    <p>min F(x<sub>1</sub>, x<sub>2</sub>) = 2x<sub>1</sub> - 4x<sub>2</sub></p>
+    <p>при ограничениях:</p>
+    <ul>
+        <li>8x<sub>1</sub> - 5x<sub>2</sub> ≤ 16</li>
+        <li>x<sub>1</sub> + 3x<sub>2</sub> ≥ 2</li>
+        <li>2x<sub>1</sub> + 7x<sub>2</sub> ≤ 9</li>
+        <li>x<sub>1</sub> ≥ 0, x<sub>2</sub> ≥ 0</li>
+    </ul>
+
+    <div class="step-title">ШАГ 1: Записываем уравнения граничных прямых</div>
+    <p class="math">8x<sub>1</sub> - 5x<sub>2</sub> = 16 (1)</p>
+    <p class="math">x<sub>1</sub> + 3x<sub>2</sub> = 2  (2)</p>
+    <p class="math">2x<sub>1</sub> + 7x<sub>2</sub> = 9  (3)</p>
+
+    <div class="step-title">ШАГ 2: Находим точки для построения</div>
+    
+    <p><strong>Для прямой (1): 8x₁ - 5x₂ = 16</strong></p>
+    <ul>
+        <li>При x₁ = 0: x₂ = -16/5 = -3.2</li>
+        <li>При x₂ = 0: x₁ = 2</li>
+        <li>Точки: (0, -3.2) и (2, 0)</li>
+    </ul>
+    
+    <p><strong>Для прямой (2): x₁ + 3x₂ = 2</strong></p>
+    <ul>
+        <li>При x₁ = 0: x₂ = 2/3 ≈ 0.667</li>
+        <li>При x₂ = 0: x₁ = 2</li>
+        <li>Точки: (0, 2/3) и (2, 0)</li>
+    </ul>
+    
+    <p><strong>Для прямой (3): 2x₁ + 7x₂ = 9</strong></p>
+    <ul>
+        <li>При x₁ = 0: x₂ = 9/7 ≈ 1.286</li>
+        <li>При x₂ = 0: x₁ = 4.5</li>
+        <li>Точки: (0, 9/7) и (4.5, 0)</li>
+    </ul>
+
+    <div class="step-title">ШАГ 3: Строим графики и находим допустимую область</div>
+    
+    <p><strong>Оси:</strong> X₁ от 0 до 5, X₂ от 0 до 2</p>
+    <ul>
+        <li>Прямая (1) проходит через точки (0, -3.2) и (2, 0)</li>
+        <li>Прямая (2) проходит через точки (0, 2/3) и (2, 0)</li>
+        <li>Прямая (3) проходит через точки (0, 9/7) и (4.5, 0)</li>
+    </ul>
+    
+    <p><strong>Область допустимых решений:</strong></p>
+    <ul>
+        <li>Ограничение (1): 8x₁ - 5x₂ ≤ 16 - область ниже прямой</li>
+        <li>Ограничение (2): x₁ + 3x₂ ≥ 2 - область выше прямой</li>
+        <li>Ограничение (3): 2x₁ + 7x₂ ≤ 9 - область ниже прямой</li>
+        <li>Ограничения неотрицательности: первый квадрант</li>
+    </ul>
+    
+    <p><strong>Вершины области допустимых решений:</strong></p>
+    <ul>
+        <li>A(0, 2/3) - пересечение прямой (2) с осью X₁</li>
+        <li>B(0, 9/7) - пересечение прямой (3) с осью X₁</li>
+        <li>C(2, 0) - пересечение прямых (1) и (2) с осью X₂</li>
+        <li>D(157/66, 20/33) - пересечение прямых (1) и (3)</li>
+    </ul>
+
+    <div class="step-title">ШАГ 4: Находим нужное значение F целевой функции</div>
+    
+    <p>Целевая функция: F = 2x₁ - 4x₂</p>
+    <p>Выбираем F = 0:</p>
+    <p class="math">2x₁ - 4x₂ = 0</p>
+    <ul>
+        <li>При x₁ = 0: x₂ = 0</li>
+        <li>При x₂ = 0: x₁ = 0</li>
+        <li>Прямая проходит через начало координат</li>
+    </ul>
+    
+    <p>Выбираем F = -4:</p>
+    <p class="math">2x₁ - 4x₂ = -4</p>
+    <ul>
+        <li>При x₁ = 0: x₂ = 1</li>
+        <li>При x₂ = 0: x₁ = -2</li>
+        <li>Точки: (0, 1) и (-2, 0)</li>
+    </ul>
+
+    <div class="step-title">ШАГ 5: Строим прямую целевой функции и перемещаем её</div>
+    
+    <p><strong>Вектор-градиент:</strong> ∇F = (2, -4)</p>
+    <p><strong>Направление минимизации:</strong> -∇F = (-2, 4)</p>
+    
+    <p><strong>Алгоритм движения:</strong></p>
+    <ol>
+        <li>Строим начальную линию уровня (F = 0)</li>
+        <li>Перемещаем её параллельно в направлении (-2, 4)</li>
+        <li>Ищем последнее касание с областью допустимых решений</li>
+    </ol>
+    
+    <p><strong>Результат движения:</strong></p>
+    <p>При движении линии уровня в направлении (-2, 4) первое касание с областью допустимых решений происходит в точке B(0, 9/7).</p>
+
+    <div class="step-title">ШАГ 6: Получили общую точку касания</div>
+    <p>Получили общую точку касания – вершину допустимой области B(0, 9/7).</p>
+    
+    <p>Вычисляем оптимальное значение целевой функции:</p>
+    <p class="math">F<sub>min</sub> = 2 · 0 - 4 · (9/7) = -36/7 ≈ -5.143</p>
+
+    <div class="conclusion">
+        <h3>ОТВЕТ:</h3>
+        <p><strong>Минимум F<sub>min</sub> = -36/7 ≈ -5.143</strong> достигается в точке <strong>(0, 9/7)</strong>.</p>
+    </div>
+
+    <div class="step-title">ПРОВЕРКА ВЕРШИН ОБЛАСТИ ДОПУСТИМЫХ РЕШЕНИЙ:</div>
+    
+    <table>
+        <caption>Значения целевой функции в вершинах</caption>
+        <tr>
+            <th>Вершина</th>
+            <th>Координаты</th>
+            <th>Вычисление F = 2x₁ - 4x₂</th>
+            <th>Значение F</th>
+        </tr>
+        <tr>
+            <td>A</td>
+            <td>(0, 2/3)</td>
+            <td>2·0 - 4·(2/3) = -8/3</td>
+            <td>-2.667</td>
+        </tr>
+        <tr class="highlight">
+            <td>B</td>
+            <td>(0, 9/7)</td>
+            <td>2·0 - 4·(9/7) = -36/7</td>
+            <td>-5.143</td>
+        </tr>
+        <tr>
+            <td>C</td>
+            <td>(2, 0)</td>
+            <td>2·2 - 4·0 = 4</td>
+            <td>4.000</td>
+        </tr>
+        <tr>
+            <td>D</td>
+            <td>(157/66, 20/33)</td>
+            <td>2·(157/66) - 4·(20/33) = 77/33</td>
+            <td>2.333</td>
+        </tr>
+    </table>
+    
+    <p><strong>Минимальное значение:</strong> F = -36/7 ≈ -5.143 в точке B(0, 9/7)</p>
+
+    <div class="step-title">ПРОВЕРКА ВЫПОЛНЕНИЯ ОГРАНИЧЕНИЙ:</div>
+    <table>
+        <caption>Проверка оптимального решения</caption>
+        <tr>
+            <th>Ограничение</th>
+            <th>Левая часть</th>
+            <th>Знак</th>
+            <th>Правая часть</th>
+            <th>Результат</th>
+        </tr>
+        <tr>
+            <td>8x₁ - 5x₂ ≤ 16</td>
+            <td>8·0 - 5·(9/7) = -45/7</td>
+            <td>≤</td>
+            <td>16</td>
+            <td>✓ Выполняется</td>
+        </tr>
+        <tr>
+            <td>x₁ + 3x₂ ≥ 2</td>
+            <td>0 + 3·(9/7) = 27/7</td>
+            <td>≥</td>
+            <td>2</td>
+            <td>✓ Выполняется</td>
+        </tr>
+        <tr>
+            <td>2x₁ + 7x₂ ≤ 9</td>
+            <td>2·0 + 7·(9/7) = 9</td>
+            <td>≤</td>
+            <td>9</td>
+            <td>✓ Активное ограничение</td>
+        </tr>
+        <tr>
+            <td>x₁ ≥ 0</td>
+            <td>0</td>
+            <td>≥</td>
+            <td>0</td>
+            <td>✓ Выполняется</td>
+        </tr>
+        <tr>
+            <td>x₂ ≥ 0</td>
+            <td>9/7</td>
+            <td>≥</td>
+            <td>0</td>
+            <td>✓ Выполняется</td>
+        </tr>
+    </table>
+
+    <div class="conclusion">
+        <h3>ИТОГОВЫЙ ВЫВОД:</h3>
+        <p><strong>Оптимальное решение:</strong> x₁* = 0, x₂* = 9/7, F<sub>min</sub> = -36/7</p>
+    </div>
+</body>
+</html>
